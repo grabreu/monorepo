@@ -22,7 +22,7 @@ jobs:
       run:
         working-directory: apps/api
     steps:
-      - uses: actions/checkout@v4 # TODO: pin to full commit SHA
+      - uses: actions/checkout@v7 # TODO: pin to full commit SHA
 
       - name: Setup .NET
         run: 'echo "TODO: actions/setup-dotnet with global.json"'
