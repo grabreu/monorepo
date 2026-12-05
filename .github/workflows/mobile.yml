@@ -22,7 +22,7 @@ jobs:
       run:
         working-directory: apps/mobile
     steps:
-      - uses: actions/checkout@v4 # TODO: pin to full commit SHA
+      - uses: actions/checkout@v7 # TODO: pin to full commit SHA
 
       - name: Setup Flutter
         run: 'echo "TODO: subosito/flutter-action (version from .fvmrc)"'

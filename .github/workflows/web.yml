@@ -22,7 +22,7 @@ jobs:
       run:
         working-directory: apps/web
     steps:
-      - uses: actions/checkout@v4 # TODO: pin to full commit SHA
+      - uses: actions/checkout@v7 # TODO: pin to full commit SHA
 
       - name: Setup Node
         run: 'echo "TODO: pnpm/action-setup + actions/setup-node with .nvmrc"'
