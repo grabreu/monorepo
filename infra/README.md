@@ -1,6 +1,6 @@
 # infra
 
-Product infrastructure as code with Terraform: API on Azure Container Apps, web on Cloudflare Pages, DNS on Cloudflare.
+Product infrastructure as code with Terraform: API on Azure Container Apps and its DNS on Cloudflare. The web (Cloudflare Worker) is deployed by `wrangler`, not Terraform.
 
 ## Layout
 
@@ -23,8 +23,7 @@ Each environment is an independent root module with its own HCP Terraform worksp
 | Container Apps Environment | `cae-grabreu-<env>-brs` | platform |
 | Product resource group | `rg-monorepo-<env>-brs` | this repo |
 | API Container App | `ca-monorepo-api-<env>-brs` | this repo |
-| Cloudflare Pages project | `monorepo-web-<env>` (global, no region) | this repo |
-| Web / API domains | `dev.monorepo.grabreu.com` / `api.dev.monorepo.grabreu.com` (prd without `dev.`) | this repo |
+| API domain | `api.dev.monorepo.grabreu.com` (prd: `api.monorepo.grabreu.com`) | this repo |
 
 ## Prerequisites
 
@@ -35,7 +34,7 @@ Each environment is an independent root module with its own HCP Terraform worksp
    $env:ARM_SUBSCRIPTION_ID = "<subscription-id>"
    ```
 
-2. Cloudflare API token with **Pages: Edit** and **DNS: Edit** on the zone:
+2. Cloudflare API token with **DNS: Edit** on the zone:
 
    ```powershell
    $env:CLOUDFLARE_API_TOKEN = "<token>"
@@ -55,6 +54,8 @@ Each environment is an independent root module with its own HCP Terraform worksp
    ```
 
 ## Usage
+
+Terraform is applied **locally** with your own `az login`; CI (`infra.yml`) only runs fmt, validate and tflint.
 
 ```powershell
 cd infra/envs/dev   # or infra/envs/prd
@@ -76,7 +77,7 @@ az containerapp hostname bind `
   --validation-method CNAME
 ```
 
-Terraform only creates the empty Pages project; `web.yml` uploads `dist/` with `wrangler pages deploy`.
+`web_domain` is only used for the API CORS setting; the web Worker and its domain are managed by `wrangler` (see [apps/web](../apps/web/README.md)).
 
 Provider lock file: after changing `required_providers`, regenerate `.terraform.lock.hcl` in each environment for every platform that runs Terraform, and commit it:
 

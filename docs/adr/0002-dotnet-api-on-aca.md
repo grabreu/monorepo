@@ -1,6 +1,6 @@
 # 0002. .NET API on Azure Container Apps
 
-- **Status:** accepted
+- **Status:** proposed
 - **Date:** 2026-12-05
 
 ## Context

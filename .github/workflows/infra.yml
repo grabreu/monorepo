@@ -1,5 +1,7 @@
 name: infra
 
+# Checks only. Terraform plan/apply run locally (see infra/README.md).
+
 on:
   pull_request:
     paths: ["infra/**", "!infra/**/*.md", ".github/workflows/infra.yml"]
@@ -10,17 +12,16 @@ on:
 
 permissions:
   contents: read
-  id-token: write # azure/login with OIDC
 
 concurrency:
   group: infra-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
-  validate:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4 # TODO(template): pin to full commit SHA
 
       - name: Setup Terraform
         run: 'echo "TODO: hashicorp/setup-terraform"'
@@ -33,57 +34,3 @@ jobs:
 
       - name: TFLint
         run: 'echo "TODO: terraform-linters/setup-tflint, then tflint --init && tflint --recursive --config $GITHUB_WORKSPACE/infra/.tflint.hcl"'
-
-  plan:
-    needs: validate
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        env: [dev, prd]
-    defaults:
-      run:
-        working-directory: infra/envs/${{ matrix.env }}
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Login Azure
-        run: 'echo "TODO: azure/login (OIDC)"'
-
-      - name: Init
-        run: 'echo "TODO: terraform init (HCP Terraform, TF_TOKEN_app_terraform_io; ARM_* and CLOUDFLARE_API_TOKEN as env secrets)"'
-
-      - name: Plan
-        run: 'echo "TODO: terraform plan -var-file=${{ matrix.env }}.tfvars"'
-
-  apply-dev:
-    if: github.event_name != 'pull_request'
-    needs: plan
-    runs-on: ubuntu-latest
-    environment: dev
-    defaults:
-      run:
-        working-directory: infra/envs/dev
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Login Azure
-        run: 'echo "TODO: azure/login (OIDC)"'
-
-      - name: Apply
-        run: 'echo "TODO: terraform init && terraform apply -auto-approve -var-file=dev.tfvars (TF_TOKEN_app_terraform_io, ARM_*, CLOUDFLARE_API_TOKEN)"'
-
-  apply-prd:
-    needs: apply-dev
-    runs-on: ubuntu-latest
-    environment: prd
-    defaults:
-      run:
-        working-directory: infra/envs/prd
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Login Azure
-        run: 'echo "TODO: azure/login (OIDC)"'
-
-      - name: Apply
-        run: 'echo "TODO: terraform init && terraform apply -auto-approve -var-file=prd.tfvars (TF_TOKEN_app_terraform_io, ARM_*, CLOUDFLARE_API_TOKEN)"'

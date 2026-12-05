@@ -15,5 +15,4 @@ We need a container registry and a remote Terraform backend with locking.
 ## Consequences
 
 - No Azure Container Registry or state storage account to pay for or manage.
-- Plans and applies run where Terraform is invoked (laptop or CI), using that environment's Azure credentials; HCP Terraform only stores state and locks.
-- CI needs a `TF_TOKEN_app_terraform_io` secret.
+- Plans and applies run locally, using the developer's Azure credentials; HCP Terraform only stores state and locks. CI needs no Terraform credentials.

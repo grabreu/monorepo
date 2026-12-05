@@ -29,10 +29,6 @@ variable "api_min_replicas" {
   default = 0
 }
 
-variable "cf_account_id" {
-  type = string
-}
-
 variable "cf_zone_id" {
   type = string
 }

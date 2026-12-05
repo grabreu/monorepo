@@ -10,11 +10,10 @@ on:
 
 permissions:
   contents: read
-  id-token: write # azure/login with OIDC
 
 concurrency:
   group: api-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -23,7 +22,7 @@ jobs:
       run:
         working-directory: apps/api
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4 # TODO(template): pin to full commit SHA
 
       - name: Setup .NET
         run: 'echo "TODO: actions/setup-dotnet with global.json"'
@@ -41,9 +40,12 @@ jobs:
         run: 'echo "TODO: docker build -t monorepo-api:ci ."'
 
   push-image:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - name: Login registry
         run: 'echo "TODO: login ghcr.io"'
@@ -55,6 +57,9 @@ jobs:
     needs: push-image
     runs-on: ubuntu-latest
     environment: dev
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Login Azure
         run: 'echo "TODO: azure/login (OIDC)"'
@@ -69,6 +74,9 @@ jobs:
     needs: deploy-dev
     runs-on: ubuntu-latest
     environment: prd
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Login Azure
         run: 'echo "TODO: azure/login (OIDC)"'

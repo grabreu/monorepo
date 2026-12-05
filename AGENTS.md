@@ -10,7 +10,7 @@ Product monorepo with independent apps:
 | Path          | What                         | Stack                                                      |
 | ------------- | ---------------------------- | ---------------------------------------------------------- |
 | `apps/api`    | Backend API                  | .NET, deployed to Azure Container Apps                     |
-| `apps/web`    | Frontend                     | React SPA (Vite), deployed to Cloudflare Pages             |
+| `apps/web`    | Frontend                     | React SPA (Vite), deployed to Cloudflare Workers           |
 | `apps/mobile` | Mobile app                   | Flutter (Android + iOS), published to the stores           |
 | `infra`       | Infrastructure               | Terraform (Azure + Cloudflare), one folder per environment |
 | `docs`        | Architecture, ADRs, runbooks | Markdown + Mermaid                                         |
@@ -37,7 +37,7 @@ Shared platform resources (Container Apps Environment, Log Analytics) live in a 
 
 ## Do not
 
-- Run `terraform apply` or any deploy command.
+- Run `terraform apply` or any deploy command. Terraform is applied locally by a human, never by an agent or CI.
 - Push directly to `main`, force-push, or rewrite history.
 - Edit workflows in `.github/workflows` unless the task is explicitly about CI/CD.
 - Edit accepted ADRs. Supersede them with a new ADR instead.

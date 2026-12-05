@@ -72,24 +72,3 @@ resource "azurerm_container_app_custom_domain" "api" {
     ignore_changes = [certificate_binding_type, container_app_environment_certificate_id]
   }
 }
-
-resource "cloudflare_pages_project" "web" {
-  account_id        = var.cf_account_id
-  name              = "${var.app_name}-web-${var.env}"
-  production_branch = "main"
-}
-
-resource "cloudflare_pages_domain" "web" {
-  account_id   = var.cf_account_id
-  project_name = cloudflare_pages_project.web.name
-  name         = var.web_domain
-}
-
-resource "cloudflare_dns_record" "web" {
-  zone_id = var.cf_zone_id
-  name    = var.web_domain
-  type    = "CNAME"
-  content = cloudflare_pages_project.web.subdomain
-  proxied = true
-  ttl     = 1
-}

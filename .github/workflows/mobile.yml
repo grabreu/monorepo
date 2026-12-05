@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: mobile-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -22,7 +22,7 @@ jobs:
       run:
         working-directory: apps/mobile
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4 # TODO(template): pin to full commit SHA
 
       - name: Setup Flutter
         run: 'echo "TODO: subosito/flutter-action (version from .fvmrc)"'
@@ -34,7 +34,7 @@ jobs:
         run: 'echo "TODO: flutter test"'
 
   android:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main'
     needs: check
     runs-on: ubuntu-latest
     environment: prd
@@ -49,7 +49,7 @@ jobs:
         run: 'echo "TODO: Play Console internal track"' # TODO(template): package name
 
   ios:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: check
     runs-on: macos-latest
     environment: prd

@@ -5,4 +5,4 @@ One file per procedure, written so someone can follow it under pressure.
 
 | Runbook | When to use |
 | --- | --- |
-| [rollback-api.md](rollback-api.md) | Roll the API back to a previous revision |
+| [rollback-api.md](rollback-api.md) (draft) | Roll the API back to the previous image |

@@ -1,5 +1,7 @@
 # Rollback: API
 
+> **Status:** draft. Not tested yet: the API has no code or real deploy.
+
 Roll the API back to the previous healthy image on Azure Container Apps.
 
 - **When:** a deploy causes errors or a failed smoke test.

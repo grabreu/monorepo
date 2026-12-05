@@ -1,6 +1,6 @@
 # 0005. Flutter mobile app
 
-- **Status:** accepted
+- **Status:** proposed
 - **Date:** 2026-12-05
 
 ## Context
@@ -15,5 +15,5 @@ Build a single Flutter app in `apps/mobile`, distributed through Google Play and
 
 - One codebase for both platforms.
 - No Terraform: the stores are not managed as infrastructure.
-- iOS builds need macOS runners (more expensive), so they only run on `main`.
+- Android builds run on every push to `main`. iOS builds need macOS runners (more expensive), so they only run when triggered manually (`workflow_dispatch`) from `main`.
 - Signing keys (Android keystore, Apple certificates) live as `prd` environment secrets.
