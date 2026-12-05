@@ -1,0 +1,27 @@
+# Normalize line endings
+* text=auto eol=lf
+
+# Windows-only files keep CRLF
+*.sln   text eol=crlf
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+
+# Binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.woff  binary
+*.woff2 binary
+*.zip   binary
+
+# Generated / lock files: collapse in diffs, exclude from language stats
+package-lock.json       linguist-generated=true -diff
+**/packages.lock.json   linguist-generated=true -diff
+.terraform.lock.hcl     linguist-generated=true
+
+# Docs don't count as code in GitHub language stats
+docs/**                 linguist-documentation

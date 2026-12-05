@@ -1,0 +1,69 @@
+name: web
+
+on:
+  pull_request:
+    paths: ["apps/web/**", ".github/workflows/web.yml"]
+  push:
+    branches: [main]
+    paths: ["apps/web/**", ".github/workflows/web.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        run: 'echo "TODO: actions/setup-node with .nvmrc"'
+
+      - name: Install
+        run: 'echo "TODO: npm ci"'
+
+      - name: Lint
+        run: 'echo "TODO: npm run lint"'
+
+      - name: Test
+        run: 'echo "TODO: npm test"'
+
+      - name: Build
+        run: 'echo "TODO: npm run build"'
+
+  deploy-dev:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - name: Build (dev)
+        run: 'echo "TODO: npm run build with dev VITE_API_URL"'
+
+      - name: Deploy
+        run: 'echo "TODO: wrangler pages deploy dist --project-name monorepo-dev-web"'
+
+      - name: Smoke test
+        run: 'echo "TODO: curl https://dev.monorepo.grabreu.com"'
+
+  deploy-prd:
+    needs: deploy-dev
+    runs-on: ubuntu-latest
+    environment: prd
+    steps:
+      - name: Build (prd)
+        run: 'echo "TODO: npm run build with prd VITE_API_URL"'
+
+      - name: Deploy
+        run: 'echo "TODO: wrangler pages deploy dist --project-name monorepo-prd-web"'
+
+      - name: Smoke test
+        run: 'echo "TODO: curl https://monorepo.grabreu.com"'

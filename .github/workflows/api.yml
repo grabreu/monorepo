@@ -1,0 +1,79 @@
+name: api
+
+on:
+  pull_request:
+    paths: ["apps/api/**", ".github/workflows/api.yml"]
+  push:
+    branches: [main]
+    paths: ["apps/api/**", ".github/workflows/api.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        run: 'echo "TODO: actions/setup-dotnet with global.json"'
+
+      - name: Restore
+        run: 'echo "TODO: dotnet restore"'
+
+      - name: Build
+        run: 'echo "TODO: dotnet build -c Release"'
+
+      - name: Test
+        run: 'echo "TODO: dotnet test"'
+
+      - name: Docker build
+        run: 'echo "TODO: docker build -t monorepo-api:ci ."'
+
+  push-image:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Login registry
+        run: 'echo "TODO: login ghcr.io"'
+
+      - name: Build & push
+        run: 'echo "TODO: push ghcr.io/grabreu/monorepo-api:${GITHUB_SHA::7}"'
+
+  deploy-dev:
+    needs: push-image
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - name: Login Azure
+        run: 'echo "TODO: azure/login (OIDC)"'
+
+      - name: Deploy
+        run: 'echo "TODO: az containerapp update ca-monorepo-dev-api"'
+
+      - name: Smoke test
+        run: 'echo "TODO: curl /health"'
+
+  deploy-prd:
+    needs: deploy-dev
+    runs-on: ubuntu-latest
+    environment: prd
+    steps:
+      - name: Login Azure
+        run: 'echo "TODO: azure/login (OIDC)"'
+
+      - name: Deploy
+        run: 'echo "TODO: az containerapp update ca-monorepo-prd-api"'
+
+      - name: Smoke test
+        run: 'echo "TODO: curl /health"'

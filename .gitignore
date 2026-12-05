@@ -1,0 +1,59 @@
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Editors / IDEs ----------
+.idea/
+.vs/
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ---------- Environment & secrets ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+
+# ---------- Logs & temp ----------
+*.log
+tmp/
+.cache/
+
+# ---------- AI agents (local only) ----------
+.claude/settings.local.json
+CLAUDE.local.md
+
+# ---------- .NET (apps/api) ----------
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+coverage*.xml
+
+# ---------- Node (apps/web) ----------
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# ---------- Terraform (infra) ----------
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+# .terraform.lock.hcl is committed on purpose

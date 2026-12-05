@@ -1,0 +1,85 @@
+name: infra
+
+on:
+  pull_request:
+    paths: ["infra/**", ".github/workflows/infra.yml"]
+  push:
+    branches: [main]
+    paths: ["infra/**", ".github/workflows/infra.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infra-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        run: 'echo "TODO: hashicorp/setup-terraform"'
+
+      - name: Format
+        run: 'echo "TODO: terraform fmt -check -recursive infra"'
+
+      - name: Validate
+        run: 'echo "TODO: terraform init -backend=false && terraform validate (dev, prd)"'
+
+  plan:
+    needs: validate
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        env: [dev, prd]
+    defaults:
+      run:
+        working-directory: infra/envs/${{ matrix.env }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Login Azure
+        run: 'echo "TODO: azure/login (OIDC)"'
+
+      - name: Init
+        run: 'echo "TODO: terraform init (Azure Storage backend)"'
+
+      - name: Plan
+        run: 'echo "TODO: terraform plan -out=tfplan"'
+
+  apply-dev:
+    if: github.event_name != 'pull_request'
+    needs: plan
+    runs-on: ubuntu-latest
+    environment: dev
+    defaults:
+      run:
+        working-directory: infra/envs/dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Login Azure
+        run: 'echo "TODO: azure/login (OIDC)"'
+
+      - name: Apply
+        run: 'echo "TODO: terraform init && terraform apply -auto-approve"'
+
+  apply-prd:
+    needs: apply-dev
+    runs-on: ubuntu-latest
+    environment: prd
+    defaults:
+      run:
+        working-directory: infra/envs/prd
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Login Azure
+        run: 'echo "TODO: azure/login (OIDC)"'
+
+      - name: Apply
+        run: 'echo "TODO: terraform init && terraform apply -auto-approve"'
