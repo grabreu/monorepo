@@ -8,7 +8,7 @@ Backend API in .NET, packaged as a container image and deployed to Azure Contain
 
 - .NET (version pinned in `global.json`)
 - Container image published to GHCR (`ghcr.io/grabreu/monorepo-api`)
-- Hosted on Azure Container Apps (`ca-monorepo-<env>-api`)
+- Hosted on Azure Container Apps (`ca-monorepo-api-<env>-brs` in `rg-monorepo-<env>-brs`)
 
 ## Planned layout
 

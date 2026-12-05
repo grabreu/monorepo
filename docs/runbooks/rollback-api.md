@@ -11,13 +11,13 @@ Roll the API back to the previous healthy revision on Azure Container Apps.
 1. List revisions and find the last healthy one:
 
    ```bash
-   az containerapp revision list -n ca-monorepo-<env>-api -g <resource-group> -o table
+   az containerapp revision list -n ca-monorepo-api-<env>-brs -g rg-monorepo-<env>-brs -o table
    ```
 
 2. Send all traffic to that revision:
 
    ```bash
-   az containerapp ingress traffic set -n ca-monorepo-<env>-api -g <resource-group> \
+   az containerapp ingress traffic set -n ca-monorepo-api-<env>-brs -g rg-monorepo-<env>-brs \
      --revision-weight <healthy-revision>=100
    ```
 
@@ -30,7 +30,7 @@ Roll the API back to the previous healthy revision on Azure Container Apps.
 4. Deactivate the bad revision (optional):
 
    ```bash
-   az containerapp revision deactivate -n ca-monorepo-<env>-api -g <resource-group> --revision <bad-revision>
+   az containerapp revision deactivate -n ca-monorepo-api-<env>-brs -g rg-monorepo-<env>-brs --revision <bad-revision>
    ```
 
 ## Follow-up

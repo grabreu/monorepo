@@ -48,7 +48,7 @@ jobs:
         run: 'echo "TODO: login ghcr.io"'
 
       - name: Build & push
-        run: 'echo "TODO: push ghcr.io/grabreu/monorepo-api:${GITHUB_SHA::7}"'
+        run: 'echo "TODO: push ghcr.io/grabreu/monorepo-api:${GITHUB_SHA::7}"' # TODO(template): image name
 
   deploy-dev:
     needs: push-image
@@ -59,7 +59,7 @@ jobs:
         run: 'echo "TODO: azure/login (OIDC)"'
 
       - name: Deploy
-        run: 'echo "TODO: az containerapp update ca-monorepo-dev-api"'
+        run: 'echo "TODO: az containerapp update -n ca-monorepo-api-dev-brs -g rg-monorepo-dev-brs"' # TODO(template): app and RG names
 
       - name: Smoke test
         run: 'echo "TODO: curl /health"'
@@ -73,7 +73,7 @@ jobs:
         run: 'echo "TODO: azure/login (OIDC)"'
 
       - name: Deploy
-        run: 'echo "TODO: az containerapp update ca-monorepo-prd-api"'
+        run: 'echo "TODO: az containerapp update -n ca-monorepo-api-prd-brs -g rg-monorepo-prd-brs"' # TODO(template): app and RG names
 
       - name: Smoke test
         run: 'echo "TODO: curl /health"'

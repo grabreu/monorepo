@@ -14,7 +14,7 @@ Product monorepo with independent apps:
 | `infra`    | Infrastructure               | Terraform (Azure + Cloudflare), one folder per environment |
 | `docs`     | Architecture, ADRs, runbooks | Markdown + Mermaid                                         |
 
-Shared platform resources (Container Apps Environment, Log Analytics, Terraform state storage) live in a separate repository and are only **read** here via `data` sources.
+Shared platform resources (Container Apps Environment, Log Analytics) live in a separate repository and are only **read** here via `data` sources.
 
 **Current status:** scaffolding. Most folders contain only a README describing what will live there.
 

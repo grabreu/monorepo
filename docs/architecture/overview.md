@@ -11,4 +11,4 @@ flowchart LR
 - **web**: static SPA served by Cloudflare Pages; calls the API over HTTPS.
 - **api**: stateless .NET container on Azure Container Apps.
 - **CI/CD**: GitHub Actions, one workflow per app, deploying dev then prd (manual approval).
-- **Shared platform**: Container Apps Environment, Log Analytics and Terraform state storage live in a separate repository.
+- **Shared platform**: Container Apps Environment and Log Analytics live in a separate repository.

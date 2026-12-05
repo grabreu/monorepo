@@ -4,6 +4,19 @@
 
 **Status:** 🚧 scaffolding — apps and infra are placeholders.
 
+## Using this template
+
+After creating a repository from this template:
+
+- [ ] Find every value to replace: `grep -rn "TODO(template)" .`
+- [ ] Rename the product (`monorepo`): `app_name` in `infra/envs/*/*.tfvars`, README titles, workflow names
+- [ ] HCP Terraform: organization and workspaces (`<app>-dev`, `<app>-prd`) in `infra/envs/*/backend.tf`, Execution Mode **Local**
+- [ ] Shared platform names (RG and Container Apps Environment) in `infra/envs/*/data.tf`
+- [ ] Domains and Cloudflare Pages projects in `web.yml` and the Environments table below
+- [ ] GHCR image name in `api.yml`
+- [ ] GitHub: create `dev` and `prd` environments (required reviewer on `prd`) and add their secrets
+- [ ] GitHub: add a ruleset for `main` (require pull request and passing checks); rulesets are not copied with the template
+
 ## Overview
 
 ```mermaid
