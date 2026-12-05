@@ -7,5 +7,13 @@ output "api_name" {
 }
 
 output "api_url" {
-  value = "https://${azurerm_container_app.api.ingress[0].fqdn}"
+  value = "https://${var.api_domain}"
+}
+
+output "web_project_name" {
+  value = cloudflare_pages_project.web.name
+}
+
+output "web_url" {
+  value = "https://${var.web_domain}"
 }

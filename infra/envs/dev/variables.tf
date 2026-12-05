@@ -28,3 +28,19 @@ variable "api_min_replicas" {
   type    = number
   default = 0
 }
+
+variable "cf_account_id" {
+  type = string
+}
+
+variable "cf_zone_id" {
+  type = string
+}
+
+variable "web_domain" {
+  type = string
+}
+
+variable "api_domain" {
+  type = string
+}

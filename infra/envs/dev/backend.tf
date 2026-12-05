@@ -9,7 +9,8 @@ terraform {
   }
 
   required_providers {
-    azurerm = { source = "hashicorp/azurerm", version = "~> 4.0" }
+    azurerm    = { source = "hashicorp/azurerm", version = "~> 4.0" }
+    cloudflare = { source = "cloudflare/cloudflare", version = "~> 5.0" }
   }
 }
 
@@ -17,3 +18,5 @@ provider "azurerm" {
   features {}
   # subscription_id is read from the ARM_SUBSCRIPTION_ID environment variable
 }
+
+provider "cloudflare" {}

@@ -46,10 +46,10 @@ jobs:
     environment: dev
     steps:
       - name: Build (dev)
-        run: 'echo "TODO: npm run build with dev VITE_API_URL"'
+        run: 'echo "TODO: npm run build with VITE_API_URL=https://api.dev.monorepo.grabreu.com"' # TODO(template): API domain
 
       - name: Deploy
-        run: 'echo "TODO: wrangler pages deploy dist --project-name monorepo-dev-web"' # TODO(template): Pages project
+        run: 'echo "TODO: wrangler pages deploy dist --project-name monorepo-web-dev"' # TODO(template): Pages project
 
       - name: Smoke test
         run: 'echo "TODO: curl https://dev.monorepo.grabreu.com"' # TODO(template): domain
@@ -60,10 +60,10 @@ jobs:
     environment: prd
     steps:
       - name: Build (prd)
-        run: 'echo "TODO: npm run build with prd VITE_API_URL"'
+        run: 'echo "TODO: npm run build with VITE_API_URL=https://api.monorepo.grabreu.com"' # TODO(template): API domain
 
       - name: Deploy
-        run: 'echo "TODO: wrangler pages deploy dist --project-name monorepo-prd-web"' # TODO(template): Pages project
+        run: 'echo "TODO: wrangler pages deploy dist --project-name monorepo-web-prd"' # TODO(template): Pages project
 
       - name: Smoke test
         run: 'echo "TODO: curl https://monorepo.grabreu.com"' # TODO(template): domain

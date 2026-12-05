@@ -62,7 +62,7 @@ jobs:
         run: 'echo "TODO: az containerapp update -n ca-monorepo-api-dev-brs -g rg-monorepo-dev-brs"' # TODO(template): app and RG names
 
       - name: Smoke test
-        run: 'echo "TODO: curl /health"'
+        run: 'echo "TODO: curl https://api.dev.monorepo.grabreu.com/health"' # TODO(template): API domain
 
   deploy-prd:
     needs: deploy-dev
@@ -76,4 +76,4 @@ jobs:
         run: 'echo "TODO: az containerapp update -n ca-monorepo-api-prd-brs -g rg-monorepo-prd-brs"' # TODO(template): app and RG names
 
       - name: Smoke test
-        run: 'echo "TODO: curl /health"'
+        run: 'echo "TODO: curl https://api.monorepo.grabreu.com/health"' # TODO(template): API domain

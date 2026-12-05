@@ -1,6 +1,6 @@
 # infra
 
-Product infrastructure as code with Terraform (Azure + Cloudflare).
+Product infrastructure as code with Terraform: API on Azure Container Apps, web on Cloudflare Pages, DNS on Cloudflare.
 
 ## Layout
 
@@ -23,6 +23,8 @@ Each environment is an independent root module with its own HCP Terraform worksp
 | Container Apps Environment | `cae-grabreu-<env>-brs` | platform |
 | Product resource group | `rg-monorepo-<env>-brs` | this repo |
 | API Container App | `ca-monorepo-api-<env>-brs` | this repo |
+| Cloudflare Pages project | `monorepo-web-<env>` (global, no region) | this repo |
+| Web / API domains | `dev.monorepo.grabreu.com` / `api.dev.monorepo.grabreu.com` (prd without `dev.`) | this repo |
 
 ## Prerequisites
 
@@ -33,9 +35,15 @@ Each environment is an independent root module with its own HCP Terraform worksp
    $env:ARM_SUBSCRIPTION_ID = "<subscription-id>"
    ```
 
-2. HCP Terraform: organization `grabreu`, run `terraform login`. After the first `terraform init`, set each workspace (`monorepo-dev`, `monorepo-prd`) **Execution Mode** to **Local** in Settings → General, so plans use your Azure credentials.
+2. Cloudflare API token with **Pages: Edit** and **DNS: Edit** on the zone:
 
-3. Shared platform resources (normally owned by the platform repo; for a quick test, create them by hand, replacing `dev` with `prd` for production):
+   ```powershell
+   $env:CLOUDFLARE_API_TOKEN = "<token>"
+   ```
+
+3. HCP Terraform: organization `grabreu`, run `terraform login`. After the first `terraform init`, set each workspace (`monorepo-dev`, `monorepo-prd`) **Execution Mode** to **Local** in Settings → General, so plans use your Azure credentials.
+
+4. Shared platform resources (normally owned by the platform repo; for a quick test, create them by hand, replacing `dev` with `prd` for production):
 
    ```powershell
    az group create --name rg-grabreu-dev-brs --location brazilsouth
@@ -56,6 +64,19 @@ terraform apply -var-file="dev.tfvars"
 ```
 
 prd differs from dev only in `prd.tfvars` (`api_min_replicas = 1`, no cold start).
+
+After the first apply, bind a free managed certificate to the API custom domain (Terraform creates the domain without a certificate and ignores later changes to it):
+
+```powershell
+az containerapp hostname bind `
+  --hostname api.dev.monorepo.grabreu.com `
+  --name ca-monorepo-api-dev-brs `
+  --resource-group rg-monorepo-dev-brs `
+  --environment cae-grabreu-dev-brs `
+  --validation-method CNAME
+```
+
+Terraform only creates the empty Pages project; `web.yml` uploads `dist/` with `wrangler pages deploy`.
 
 Check only (no backend):
 
