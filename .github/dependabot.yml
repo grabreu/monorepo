@@ -16,7 +16,7 @@ updates:
     commit-message:
       prefix: "chore(infra)"
 
-  # TODO(template): uncomment each app once its manifest exists, or Dependabot fails to find it
+  # TODO: uncomment each app once its manifest exists, or Dependabot fails to find it
 
   # - package-ecosystem: nuget # apps/api (*.csproj)
   #   directory: /apps/api

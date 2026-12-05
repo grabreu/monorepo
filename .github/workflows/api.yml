@@ -22,7 +22,7 @@ jobs:
       run:
         working-directory: apps/api
     steps:
-      - uses: actions/checkout@v4 # TODO(template): pin to full commit SHA
+      - uses: actions/checkout@v4 # TODO: pin to full commit SHA
 
       - name: Setup .NET
         run: 'echo "TODO: actions/setup-dotnet with global.json"'
@@ -51,7 +51,7 @@ jobs:
         run: 'echo "TODO: login ghcr.io"'
 
       - name: Build & push
-        run: 'echo "TODO: push ghcr.io/grabreu/monorepo-api:${GITHUB_SHA::7}"' # TODO(template): image name
+        run: 'echo "TODO: push ghcr.io/grabreu/monorepo-api:${GITHUB_SHA::7}"' # TODO: image name
 
   deploy-dev:
     needs: push-image
@@ -65,10 +65,10 @@ jobs:
         run: 'echo "TODO: azure/login (OIDC)"'
 
       - name: Deploy
-        run: 'echo "TODO: az containerapp update -n ca-monorepo-api-dev-brs -g rg-monorepo-dev-brs"' # TODO(template): app and RG names
+        run: 'echo "TODO: az containerapp update -n ca-monorepo-api-dev-brs -g rg-monorepo-dev-brs"' # TODO: app and RG names
 
       - name: Smoke test
-        run: 'echo "TODO: curl https://api.dev.monorepo.grabreu.com/health"' # TODO(template): API domain
+        run: 'echo "TODO: curl https://api.dev.monorepo.grabreu.com/health"' # TODO: API domain
 
   deploy-prd:
     needs: deploy-dev
@@ -82,7 +82,7 @@ jobs:
         run: 'echo "TODO: azure/login (OIDC)"'
 
       - name: Deploy
-        run: 'echo "TODO: az containerapp update -n ca-monorepo-api-prd-brs -g rg-monorepo-prd-brs"' # TODO(template): app and RG names
+        run: 'echo "TODO: az containerapp update -n ca-monorepo-api-prd-brs -g rg-monorepo-prd-brs"' # TODO: app and RG names
 
       - name: Smoke test
-        run: 'echo "TODO: curl https://api.monorepo.grabreu.com/health"' # TODO(template): API domain
+        run: 'echo "TODO: curl https://api.monorepo.grabreu.com/health"' # TODO: API domain

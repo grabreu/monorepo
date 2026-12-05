@@ -22,7 +22,7 @@ jobs:
       run:
         working-directory: apps/web
     steps:
-      - uses: actions/checkout@v4 # TODO(template): pin to full commit SHA
+      - uses: actions/checkout@v4 # TODO: pin to full commit SHA
 
       - name: Setup Node
         run: 'echo "TODO: pnpm/action-setup + actions/setup-node with .nvmrc"'
@@ -46,13 +46,13 @@ jobs:
     environment: dev
     steps:
       - name: Build (dev)
-        run: 'echo "TODO: pnpm build with VITE_API_URL=https://api.dev.monorepo.grabreu.com"' # TODO(template): API domain
+        run: 'echo "TODO: pnpm build with VITE_API_URL=https://api.dev.monorepo.grabreu.com"' # TODO: API domain
 
       - name: Deploy
-        run: 'echo "TODO: wrangler deploy --env dev (Worker monorepo-web-dev, CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID)"' # TODO(template): Worker name
+        run: 'echo "TODO: wrangler deploy --env dev (Worker monorepo-web-dev, CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID)"' # TODO: Worker name
 
       - name: Smoke test
-        run: 'echo "TODO: curl https://dev.monorepo.grabreu.com"' # TODO(template): domain
+        run: 'echo "TODO: curl https://dev.monorepo.grabreu.com"' # TODO: domain
 
   deploy-prd:
     needs: deploy-dev
@@ -60,10 +60,10 @@ jobs:
     environment: prd
     steps:
       - name: Build (prd)
-        run: 'echo "TODO: pnpm build with VITE_API_URL=https://api.monorepo.grabreu.com"' # TODO(template): API domain
+        run: 'echo "TODO: pnpm build with VITE_API_URL=https://api.monorepo.grabreu.com"' # TODO: API domain
 
       - name: Deploy
-        run: 'echo "TODO: wrangler deploy --env prd (Worker monorepo-web-prd, CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID)"' # TODO(template): Worker name
+        run: 'echo "TODO: wrangler deploy --env prd (Worker monorepo-web-prd, CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID)"' # TODO: Worker name
 
       - name: Smoke test
-        run: 'echo "TODO: curl https://monorepo.grabreu.com"' # TODO(template): domain
+        run: 'echo "TODO: curl https://monorepo.grabreu.com"' # TODO: domain

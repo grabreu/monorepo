@@ -1,26 +1,8 @@
 # monorepo
 
-> Product monorepo template: .NET API on Azure Container Apps + React SPA on Cloudflare Workers, infrastructure as code with Terraform.
+> Test repository for a product monorepo layout: .NET API on Azure Container Apps + React SPA on Cloudflare Workers, infrastructure as code with Terraform.
 
 **Status:** 🚧 scaffolding — apps and infra are placeholders.
-
-## Using this template
-
-After creating a repository from this template:
-
-- [ ] Find every value to replace: `grep -rn "TODO(template)" .`
-- [ ] Rename the product (`monorepo`): `app_name` in `infra/envs/*/*.tfvars`, README titles, workflow names
-- [ ] HCP Terraform: organization and workspaces (`<app>-dev`, `<app>-prd`) in `infra/envs/*/backend.tf`, Execution Mode **Local**
-- [ ] Shared platform names (RG and Container Apps Environment) in `infra/envs/*/data.tf`
-- [ ] Cloudflare zone and domains in `infra/envs/*/*.tfvars`, `web.yml`, `apps/web/wrangler.jsonc` and the Environments table below
-- [ ] GHCR image name in `api.yml`
-- [ ] GitHub: create `dev` and `prd` environments in Settings → Environments; optionally, on `prd` enable **Required reviewers** and limit **Deployment branches** to `main`
-- [ ] Deploy identity (`TODO(template)`): user-assigned identity + federated credentials for `repo:<owner>/<repo>:environment:dev` and `:environment:prd` + role on the app's resources, created by this repo's `infra/`; store `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` as environment secrets
-- [ ] Shared platform (`dev` and `prd`) must exist before the first `terraform apply`
-- [ ] Cloudflare: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as environment secrets
-- [ ] Pin every `uses:` to a full commit SHA (`TODO(template)` marks them); Dependabot keeps SHAs updated
-- [ ] Regenerate `infra/envs/*/.terraform.lock.hcl` with `terraform providers lock` (see [infra/README.md](infra/README.md))
-- [ ] GitHub: add a ruleset for `main` (require a pull request, no required status checks); rulesets are not copied with the template
 
 ## Overview
 

@@ -2,9 +2,9 @@ terraform {
   required_version = ">= 1.9"
 
   cloud {
-    organization = "grabreu" # TODO(template): HCP Terraform organization
+    organization = "grabreu" # TODO: HCP Terraform organization
     workspaces {
-      name = "monorepo-dev" # TODO(template): HCP Terraform workspace
+      name = "monorepo-dev" # TODO: HCP Terraform workspace
     }
   }
 

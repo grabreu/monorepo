@@ -21,7 +21,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4 # TODO(template): pin to full commit SHA
+      - uses: actions/checkout@v4 # TODO: pin to full commit SHA
 
       - name: Setup Terraform
         run: 'echo "TODO: hashicorp/setup-terraform"'

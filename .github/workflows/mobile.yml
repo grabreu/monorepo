@@ -22,7 +22,7 @@ jobs:
       run:
         working-directory: apps/mobile
     steps:
-      - uses: actions/checkout@v4 # TODO(template): pin to full commit SHA
+      - uses: actions/checkout@v4 # TODO: pin to full commit SHA
 
       - name: Setup Flutter
         run: 'echo "TODO: subosito/flutter-action (version from .fvmrc)"'
@@ -40,13 +40,13 @@ jobs:
     environment: prd
     steps:
       - name: Build
-        run: 'echo "TODO: flutter build appbundle --dart-define=API_URL=https://api.monorepo.grabreu.com"' # TODO(template): API domain
+        run: 'echo "TODO: flutter build appbundle --dart-define=API_URL=https://api.monorepo.grabreu.com"' # TODO: API domain
 
       - name: Sign
         run: 'echo "TODO: keystore from secrets"'
 
       - name: Upload
-        run: 'echo "TODO: Play Console internal track"' # TODO(template): package name
+        run: 'echo "TODO: Play Console internal track"' # TODO: package name
 
   ios:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
@@ -55,10 +55,10 @@ jobs:
     environment: prd
     steps:
       - name: Build
-        run: 'echo "TODO: flutter build ipa --dart-define=API_URL=https://api.monorepo.grabreu.com"' # TODO(template): API domain
+        run: 'echo "TODO: flutter build ipa --dart-define=API_URL=https://api.monorepo.grabreu.com"' # TODO: API domain
 
       - name: Sign
         run: 'echo "TODO: certificates + provisioning profile"'
 
       - name: Upload
-        run: 'echo "TODO: TestFlight"' # TODO(template): bundle id
+        run: 'echo "TODO: TestFlight"' # TODO: bundle id
