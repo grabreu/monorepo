@@ -1,37 +1,36 @@
 # Rollback: API
 
-Roll the API back to the previous healthy revision on Azure Container Apps.
+Roll the API back to the previous healthy image on Azure Container Apps.
 
 - **When:** a deploy causes errors or a failed smoke test.
 - **Who:** anyone with `Contributor` on the product resource group.
 - **Time:** ~5 minutes.
 
+The app runs with `revision_mode = "Single"`, so traffic can't be split between revisions. Rolling back means redeploying the previous image.
+
 ## Steps
 
-1. List revisions and find the last healthy one:
+1. Find the image tag of the last healthy deploy (short commit SHA), from the last green `api` workflow run or from the revision list:
 
    ```bash
-   az containerapp revision list -n ca-monorepo-api-<env>-brs -g rg-monorepo-<env>-brs -o table
+   az containerapp revision list -n ca-monorepo-api-<env>-brs -g rg-monorepo-<env>-brs \
+     --query "[].{name:name, created:properties.createdTime, image:properties.template.containers[0].image}" -o table
    ```
 
-2. Send all traffic to that revision:
+2. Redeploy that image:
 
    ```bash
-   az containerapp ingress traffic set -n ca-monorepo-api-<env>-brs -g rg-monorepo-<env>-brs \
-     --revision-weight <healthy-revision>=100
+   az containerapp update -n ca-monorepo-api-<env>-brs -g rg-monorepo-<env>-brs \
+     --image ghcr.io/grabreu/monorepo-api:<healthy-sha>
    ```
 
 3. Check health:
 
    ```bash
-   curl -fsS https://<api-fqdn>/health
+   curl -fsS https://<api-domain>/health
    ```
 
-4. Deactivate the bad revision (optional):
-
-   ```bash
-   az containerapp revision deactivate -n ca-monorepo-api-<env>-brs -g rg-monorepo-<env>-brs --revision <bad-revision>
-   ```
+   `<api-domain>` is `api.dev.monorepo.grabreu.com` or `api.monorepo.grabreu.com`.
 
 ## Follow-up
 

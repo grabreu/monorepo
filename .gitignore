@@ -43,6 +43,16 @@ coverage/
 .vite/
 *.tsbuildinfo
 
+# ---------- Flutter (apps/mobile) ----------
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.jks
+key.properties
+ios/Pods/
+.fvm/
+
 # ---------- Terraform (infra) ----------
 .terraform/
 *.tfstate

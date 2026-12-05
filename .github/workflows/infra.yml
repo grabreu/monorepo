@@ -2,14 +2,15 @@ name: infra
 
 on:
   pull_request:
-    paths: ["infra/**", ".github/workflows/infra.yml"]
+    paths: ["infra/**", "!infra/**/*.md", ".github/workflows/infra.yml"]
   push:
     branches: [main]
-    paths: ["infra/**", ".github/workflows/infra.yml"]
+    paths: ["infra/**", "!infra/**/*.md", ".github/workflows/infra.yml"]
   workflow_dispatch:
 
 permissions:
   contents: read
+  id-token: write # azure/login with OIDC
 
 concurrency:
   group: infra-${{ github.ref }}
@@ -49,7 +50,7 @@ jobs:
         run: 'echo "TODO: azure/login (OIDC)"'
 
       - name: Init
-        run: 'echo "TODO: terraform init (HCP Terraform, TF_TOKEN_app_terraform_io)"'
+        run: 'echo "TODO: terraform init (HCP Terraform, TF_TOKEN_app_terraform_io; ARM_* and CLOUDFLARE_API_TOKEN as env secrets)"'
 
       - name: Plan
         run: 'echo "TODO: terraform plan -var-file=${{ matrix.env }}.tfvars"'
@@ -69,7 +70,7 @@ jobs:
         run: 'echo "TODO: azure/login (OIDC)"'
 
       - name: Apply
-        run: 'echo "TODO: terraform init && terraform apply -auto-approve -var-file=dev.tfvars"'
+        run: 'echo "TODO: terraform init && terraform apply -auto-approve -var-file=dev.tfvars (TF_TOKEN_app_terraform_io, ARM_*, CLOUDFLARE_API_TOKEN)"'
 
   apply-prd:
     needs: apply-dev
@@ -85,4 +86,4 @@ jobs:
         run: 'echo "TODO: azure/login (OIDC)"'
 
       - name: Apply
-        run: 'echo "TODO: terraform init && terraform apply -auto-approve -var-file=prd.tfvars"'
+        run: 'echo "TODO: terraform init && terraform apply -auto-approve -var-file=prd.tfvars (TF_TOKEN_app_terraform_io, ARM_*, CLOUDFLARE_API_TOKEN)"'

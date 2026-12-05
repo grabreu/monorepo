@@ -8,7 +8,7 @@ Frontend React SPA built with Vite and deployed to Cloudflare Pages.
 
 - React + Vite + TypeScript
 - Biome for lint and format (`biome.json`)
-- Hosted on Cloudflare Pages (`monorepo-<env>-web`)
+- Hosted on Cloudflare Pages (`monorepo-web-<env>`)
 
 ## Planned layout
 

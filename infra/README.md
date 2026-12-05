@@ -78,6 +78,12 @@ az containerapp hostname bind `
 
 Terraform only creates the empty Pages project; `web.yml` uploads `dist/` with `wrangler pages deploy`.
 
+Provider lock file: after changing `required_providers`, regenerate `.terraform.lock.hcl` in each environment for every platform that runs Terraform, and commit it:
+
+```bash
+terraform providers lock -platform=windows_amd64 -platform=linux_amd64 -platform=darwin_arm64
+```
+
 Check only (no backend):
 
 ```bash

@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "editorconfig.editorconfig",
+    "davidanson.vscode-markdownlint",
+    "hashicorp.terraform",
+    "ms-dotnettools.csdevkit",
+    "biomejs.biome",
+    "dart-code.flutter"
+  ]
+}

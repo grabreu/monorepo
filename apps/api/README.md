@@ -8,6 +8,7 @@ Backend API in .NET, packaged as a container image and deployed to Azure Contain
 
 - .NET (version pinned in `global.json`)
 - Container image published to GHCR (`ghcr.io/grabreu/monorepo-api`)
+- Container listens on port `8080` (.NET default); set `api_port = 8080` in `infra/envs/*/*.tfvars` when the real image replaces the quickstart (port `80`)
 - Hosted on Azure Container Apps (`ca-monorepo-api-<env>-brs` in `rg-monorepo-<env>-brs`)
 
 ## Planned layout

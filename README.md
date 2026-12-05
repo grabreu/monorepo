@@ -15,6 +15,7 @@ After creating a repository from this template:
 - [ ] Cloudflare account, zone and domains in `infra/envs/*/*.tfvars`, `web.yml` and the Environments table below
 - [ ] GHCR image name in `api.yml`
 - [ ] GitHub: create `dev` and `prd` environments (required reviewer on `prd`) and add their secrets
+- [ ] Regenerate `infra/envs/*/.terraform.lock.hcl` with `terraform providers lock` (see [infra/README.md](infra/README.md))
 - [ ] GitHub: add a ruleset for `main` (require pull request and passing checks); rulesets are not copied with the template
 
 ## Overview
@@ -27,11 +28,12 @@ flowchart LR
   ghcr --> api
 ```
 
-| Component | Stack        | Hosting              | Path                   | Status  |
-| --------- | ------------ | -------------------- | ---------------------- | ------- |
-| API       | .NET         | Azure Container Apps | [`apps/api`](apps/api) | planned |
-| Web       | React + Vite | Cloudflare Pages     | [`apps/web`](apps/web) | planned |
-| Infra     | Terraform    | Azure + Cloudflare   | [`infra`](infra)       | planned |
+| Component | Stack        | Hosting                 | Path                         | Status  |
+| --------- | ------------ | ----------------------- | ---------------------------- | ------- |
+| API       | .NET         | Azure Container Apps    | [`apps/api`](apps/api)       | planned |
+| Web       | React + Vite | Cloudflare Pages        | [`apps/web`](apps/web)       | planned |
+| Mobile    | Flutter      | Google Play + App Store | [`apps/mobile`](apps/mobile) | planned |
+| Infra     | Terraform    | Azure + Cloudflare      | [`infra`](infra)             | planned |
 
 ## Repository layout
 
@@ -53,9 +55,10 @@ docs/        architecture, ADRs and runbooks
 
 - `api.yml`: build → test → push image to GHCR → deploy dev → deploy prd (manual approval)
 - `web.yml`: build → test → deploy dev → deploy prd (manual approval)
+- `mobile.yml`: analyze → test → Play internal track (main) + TestFlight (manual run only, macOS runners are expensive)
 - `infra.yml`: fmt → validate → plan (dev, prd) → apply dev → apply prd (manual approval)
 
-Each workflow only runs when its app folder changes.
+Each workflow only runs when its app folder changes (Markdown-only changes are skipped).
 
 ## Getting started
 
@@ -63,6 +66,7 @@ Each app has its own README with prerequisites and commands:
 
 - [API](apps/api/README.md)
 - [Web](apps/web/README.md)
+- [Mobile](apps/mobile/README.md)
 - [Infra](infra/README.md)
 
 ## Documentation
@@ -78,3 +82,7 @@ Each app has its own README with prerequisites and commands:
 - `main` is protected; all changes go through pull requests
 - Significant decisions get a new ADR in `docs/adr`
 - All code and documentation are written in English
+
+## License
+
+[MIT](LICENSE)

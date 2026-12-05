@@ -7,12 +7,13 @@ Humans: see [README.md](README.md).
 
 Product monorepo with independent apps:
 
-| Path       | What                         | Stack                                                      |
-| ---------- | ---------------------------- | ---------------------------------------------------------- |
-| `apps/api` | Backend API                  | .NET, deployed to Azure Container Apps                     |
-| `apps/web` | Frontend                     | React SPA (Vite), deployed to Cloudflare Pages             |
-| `infra`    | Infrastructure               | Terraform (Azure + Cloudflare), one folder per environment |
-| `docs`     | Architecture, ADRs, runbooks | Markdown + Mermaid                                         |
+| Path          | What                         | Stack                                                      |
+| ------------- | ---------------------------- | ---------------------------------------------------------- |
+| `apps/api`    | Backend API                  | .NET, deployed to Azure Container Apps                     |
+| `apps/web`    | Frontend                     | React SPA (Vite), deployed to Cloudflare Pages             |
+| `apps/mobile` | Mobile app                   | Flutter (Android + iOS), published to the stores           |
+| `infra`       | Infrastructure               | Terraform (Azure + Cloudflare), one folder per environment |
+| `docs`        | Architecture, ADRs, runbooks | Markdown + Mermaid                                         |
 
 Shared platform resources (Container Apps Environment, Log Analytics) live in a separate repository and are only **read** here via `data` sources.
 
@@ -28,7 +29,7 @@ Shared platform resources (Container Apps Environment, Log Analytics) live in a 
 
 - **Language:** all code, comments, docs, commit messages and PR descriptions in English.
 - **Scope:** keep changes inside a single app folder whenever possible. Cross-app changes must be called out in the PR description.
-- **No language tooling at the root.** .NET files (`global.json`, `*.sln`, `Directory.*.props`) belong in `apps/api`. Node files (`package.json`, lockfiles) belong in `apps/web`.
+- **No language tooling at the root.** .NET files (`global.json`, `*.sln`, `Directory.*.props`) belong in `apps/api`. Node files (`package.json`, lockfiles) belong in `apps/web`. Flutter files (`pubspec.yaml`, `.fvmrc`) belong in `apps/mobile`.
 - **Infra:** only create resources owned by this product. Never create or modify shared platform resources; reference them with `data` sources.
 - **Secrets:** never commit secrets, connection strings, tokens or `.tfstate` files. Use environment variables or Key Vault.
 - **Dependencies:** do not add new packages without a clear reason stated in the PR.

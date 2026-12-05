@@ -1,0 +1,64 @@
+name: mobile
+
+on:
+  pull_request:
+    paths: ["apps/mobile/**", "!apps/mobile/**/*.md", ".github/workflows/mobile.yml"]
+  push:
+    branches: [main]
+    paths: ["apps/mobile/**", "!apps/mobile/**/*.md", ".github/workflows/mobile.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        run: 'echo "TODO: subosito/flutter-action (version from .fvmrc)"'
+
+      - name: Analyze
+        run: 'echo "TODO: flutter analyze"'
+
+      - name: Test
+        run: 'echo "TODO: flutter test"'
+
+  android:
+    if: github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    environment: prd
+    steps:
+      - name: Build
+        run: 'echo "TODO: flutter build appbundle --dart-define=API_URL=https://api.monorepo.grabreu.com"' # TODO(template): API domain
+
+      - name: Sign
+        run: 'echo "TODO: keystore from secrets"'
+
+      - name: Upload
+        run: 'echo "TODO: Play Console internal track"' # TODO(template): package name
+
+  ios:
+    if: github.event_name == 'workflow_dispatch'
+    needs: check
+    runs-on: macos-latest
+    environment: prd
+    steps:
+      - name: Build
+        run: 'echo "TODO: flutter build ipa --dart-define=API_URL=https://api.monorepo.grabreu.com"' # TODO(template): API domain
+
+      - name: Sign
+        run: 'echo "TODO: certificates + provisioning profile"'
+
+      - name: Upload
+        run: 'echo "TODO: TestFlight"' # TODO(template): bundle id

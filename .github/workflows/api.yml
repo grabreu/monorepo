@@ -2,14 +2,15 @@ name: api
 
 on:
   pull_request:
-    paths: ["apps/api/**", ".github/workflows/api.yml"]
+    paths: ["apps/api/**", "!apps/api/**/*.md", ".github/workflows/api.yml"]
   push:
     branches: [main]
-    paths: ["apps/api/**", ".github/workflows/api.yml"]
+    paths: ["apps/api/**", "!apps/api/**/*.md", ".github/workflows/api.yml"]
   workflow_dispatch:
 
 permissions:
   contents: read
+  id-token: write # azure/login with OIDC
 
 concurrency:
   group: api-${{ github.ref }}

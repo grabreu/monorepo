@@ -6,3 +6,35 @@ updates:
       interval: weekly
     commit-message:
       prefix: "chore(ci)"
+
+  - package-ecosystem: terraform
+    directories:
+      - /infra/envs/dev
+      - /infra/envs/prd
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(infra)"
+
+  # TODO(template): uncomment each app once its manifest exists, or Dependabot fails to find it
+
+  # - package-ecosystem: nuget # apps/api (*.csproj)
+  #   directory: /apps/api
+  #   schedule:
+  #     interval: weekly
+  #   commit-message:
+  #     prefix: "chore(api)"
+
+  # - package-ecosystem: npm # apps/web (pnpm-lock.yaml is supported)
+  #   directory: /apps/web
+  #   schedule:
+  #     interval: weekly
+  #   commit-message:
+  #     prefix: "chore(web)"
+
+  # - package-ecosystem: pub # apps/mobile (pubspec.yaml)
+  #   directory: /apps/mobile
+  #   schedule:
+  #     interval: weekly
+  #   commit-message:
+  #     prefix: "chore(mobile)"
